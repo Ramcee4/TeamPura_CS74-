@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server.js",
+    "kiosk": "start msedge --app=http://localhost:5173",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"

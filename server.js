@@ -249,6 +249,6 @@ app.post('/api/treats/redeem', (req, res) => {
   res.json({ success: true, updatedStudent, student: updatedStudent });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 MING 24 Server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 MING 24 Server running on port ${PORT}`);
 });
