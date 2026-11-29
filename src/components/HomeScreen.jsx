@@ -3,6 +3,14 @@ import React from 'react';
 export default function HomeScreen({ onStartOrder, onOpenAdmin }) {
   return (
     <div className="home-screen">
+      {/* Background Chinese Cultural Decorations */}
+      <div className="home-decorations-wrapper" aria-hidden="true">
+        <div className="chinese-clouds-decoration" />
+        <div className="brushstroke-glow-decoration" />
+        <div className="gold-sparkles-decoration" />
+        <div className="chinese-waves-decoration" />
+      </div>
+
       <header className="home-header">
         <div className="logo-group">
           <span className="logo-text">MING</span>
@@ -41,12 +49,95 @@ export default function HomeScreen({ onStartOrder, onOpenAdmin }) {
           </button>
         </div>
 
-        <div className="hero-img-col">
-          <img
-            src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=1200&q=85"
-            alt="Chinese Dim Sum and Dumplings"
-            className="hero-main-img"
-          />
+        {/* Photorealistic Chinese Food Collage with Subtle Moving Steam */}
+        <div className="hero-food-stage">
+          <div className="food-collage-container">
+            {/* 1. Bamboo Steamer with Bao Buns (Upper-Middle) */}
+            <div className="food-item-wrapper food-bao-steamer">
+              <div className="steam-wrapper steam-bao" aria-hidden="true">
+                <img 
+                  src="/assets/steam/steam-2.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-1" 
+                />
+                <img 
+                  src="/assets/steam/steam-2.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-2" 
+                />
+              </div>
+              <img
+                src="/assets/food/bao-steamer.webp"
+                alt="Fluffy Steamed Chinese Bao Buns in Bamboo Steamer"
+                className="food-photo"
+                loading="eager"
+              />
+            </div>
+
+            {/* 2. Stir-Fried Noodles Bowl (Upper-Right) */}
+            <div className="food-item-wrapper food-noodles">
+              <div className="steam-wrapper steam-noodles" aria-hidden="true">
+                <img 
+                  src="/assets/steam/steam-1.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-1" 
+                />
+                <img 
+                  src="/assets/steam/steam-1.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-2" 
+                />
+              </div>
+              <img
+                src="/assets/food/noodles.webp"
+                alt="Glossy Chinese Stir-Fried Chow Mein Noodles"
+                className="food-photo"
+                loading="eager"
+              />
+            </div>
+
+            {/* 3. Crispy Golden Spring Rolls (Middle) */}
+            <div className="food-item-wrapper food-spring-rolls">
+              <img
+                src="/assets/food/spring-rolls.webp"
+                alt="Golden Crispy Chinese Spring Rolls"
+                className="food-photo"
+                loading="eager"
+              />
+            </div>
+
+            {/* 4. Dumplings Plate (Lower-Middle) */}
+            <div className="food-item-wrapper food-dumplings">
+              <div className="steam-wrapper steam-dumplings" aria-hidden="true">
+                <img 
+                  src="/assets/steam/steam-3.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-1" 
+                />
+                <img 
+                  src="/assets/steam/steam-3.webp" 
+                  alt="" 
+                  className="steam-layer steam-layer-2" 
+                />
+              </div>
+              <img
+                src="/assets/food/dumplings.webp"
+                alt="Pan-Seared and Steamed Chinese Dumplings"
+                className="food-photo"
+                loading="eager"
+              />
+            </div>
+
+            {/* 5. Chinese Fried Rice Bowl (Lower-Right) */}
+            <div className="food-item-wrapper food-fried-rice">
+              <img
+                src="/assets/food/fried-rice.webp"
+                alt="Wok-Tossed Savory Chinese Fried Rice"
+                className="food-photo"
+                loading="eager"
+              />
+            </div>
+          </div>
         </div>
       </main>
 

@@ -1,0 +1,26 @@
+<svg width="320" height="16" viewBox="0 0 320 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tapered line left -->
+  <line x1="10" y1="8" x2="140" y2="8" stroke="url(#goldGradLeft)" stroke-width="1" stroke-linecap="round"/>
+  <!-- Left accent dot -->
+  <circle cx="146" cy="8" r="1.5" fill="#E8B962"/>
+  <!-- Center ornament: Chinese inspired geometric diamond / flower motif -->
+  <path d="M160 2 L166 8 L160 14 L154 8 Z" fill="#E8B962"/>
+  <path d="M160 4.5 L163.5 8 L160 11.5 L156.5 8 Z" fill="#721419"/>
+  <circle cx="160" cy="8" r="1" fill="#F5D78E"/>
+  <!-- Right accent dot -->
+  <circle cx="174" cy="8" r="1.5" fill="#E8B962"/>
+  <!-- Tapered line right -->
+  <line x1="180" y1="8" x2="310" y2="8" stroke="url(#goldGradRight)" stroke-width="1" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="goldGradLeft" x1="10" y1="8" x2="140" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8B962" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#E8B962" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#F5D78E" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="goldGradRight" x1="180" y1="8" x2="310" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5D78E" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#E8B962" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#E8B962" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

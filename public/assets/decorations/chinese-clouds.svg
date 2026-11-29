@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <defs>
+    <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#d4af37" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#c5762a" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="goldGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7a21b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#fff0aa" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Cloud Cluster 1 (Top Left) -->
+  <g transform="translate(40, 50) scale(0.95)" stroke="url(#goldGrad1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 60 70 A 25 25 0 0 1 100 50 A 30 30 0 0 1 150 55 A 25 25 0 0 1 185 85 A 20 20 0 0 1 180 115 A 22 22 0 0 1 145 125 L 80 125 A 22 22 0 0 1 58 103 A 20 20 0 0 1 60 70 Z" />
+    <!-- Spiral swirl inside -->
+    <path d="M 125 125 C 125 110 110 100 95 102 C 85 104 80 112 85 120 C 88 124 95 125 100 122 C 104 120 103 115 100 114" />
+    <path d="M 155 105 C 165 95 160 80 148 78 C 138 76 130 84 133 93 C 135 98 142 100 146 97" />
+    <path d="M 60 125 C 40 125 25 135 15 145" stroke-dasharray="3 4" stroke-width="1.8" />
+  </g>
+
+  <!-- Cloud Cluster 2 (Mid Right / Center) -->
+  <g transform="translate(360, 140) scale(1.1)" stroke="url(#goldGrad2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 50 60 A 22 22 0 0 1 85 45 A 28 28 0 0 1 130 48 A 24 24 0 0 1 160 75 A 18 18 0 0 1 155 102 L 65 102 A 20 20 0 0 1 48 82 A 18 18 0 0 1 50 60 Z" />
+    <path d="M 110 102 C 110 90 98 80 85 82 C 75 84 72 92 76 98 C 79 101 85 102 88 100" />
+    <path d="M 135 85 C 144 76 138 65 128 64 C 120 63 114 70 117 77" />
+    <path d="M 165 95 C 185 95 205 105 215 115" stroke-dasharray="2 3" stroke-width="1.5" />
+  </g>
+
+  <!-- Small floating auspicious wisp (Bottom Left) -->
+  <g transform="translate(80, 260) scale(0.75)" stroke="url(#goldGrad1)" stroke-width="2" stroke-linecap="round">
+    <path d="M 20 50 C 50 40 70 20 100 25 C 120 28 130 45 125 60 C 120 72 105 75 95 68 C 88 62 92 52 100 50 C 106 48 112 54 110 59" />
+    <path d="M 15 55 C 40 55 60 70 85 68" stroke-dasharray="2 3" />
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <radialGradient id="sparkleGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6cc" stop-opacity="1" />
+      <stop offset="35%" stop-color="#ffd700" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#f7a21b" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#c5762a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Sparkle 1 (Large) -->
+  <g transform="translate(120, 80) scale(1.2)">
+    <circle cx="0" cy="0" r="14" fill="url(#sparkleGrad)" />
+    <path d="M 0 -22 Q 0 -4 18 0 Q 0 4 0 22 Q 0 4 -18 0 Q 0 -4 0 -22 Z" fill="#ffd700" />
+    <circle cx="0" cy="0" r="3" fill="#ffffff" />
+  </g>
+
+  <!-- Sparkle 2 (Medium) -->
+  <g transform="translate(380, 140) scale(0.9)">
+    <circle cx="0" cy="0" r="12" fill="url(#sparkleGrad)" />
+    <path d="M 0 -18 Q 0 -3 15 0 Q 0 3 0 18 Q 0 3 -15 0 Q 0 -3 0 -18 Z" fill="#ffd700" />
+    <circle cx="0" cy="0" r="2.5" fill="#ffffff" />
+  </g>
+
+  <!-- Sparkle 3 (Small) -->
+  <g transform="translate(260, 320) scale(0.7)">
+    <circle cx="0" cy="0" r="10" fill="url(#sparkleGrad)" />
+    <path d="M 0 -15 Q 0 -2 12 0 Q 0 2 0 15 Q 0 2 -12 0 Q 0 -2 0 -15 Z" fill="#ffe066" />
+    <circle cx="0" cy="0" r="2" fill="#ffffff" />
+  </g>
+
+  <!-- Sparkle 4 (Fine accent) -->
+  <g transform="translate(420, 380) scale(0.8)">
+    <circle cx="0" cy="0" r="11" fill="url(#sparkleGrad)" />
+    <path d="M 0 -16 Q 0 -3 14 0 Q 0 3 0 16 Q 0 3 -14 0 Q 0 -3 0 -16 Z" fill="#ffd700" />
+    <circle cx="0" cy="0" r="2.2" fill="#ffffff" />
+  </g>
+
+  <!-- Golden dots -->
+  <circle cx="70" cy="180" r="2.5" fill="#ffd700" opacity="0.6" />
+  <circle cx="320" cy="60" r="3" fill="#ffd700" opacity="0.7" />
+  <circle cx="440" cy="240" r="2" fill="#ffd700" opacity="0.5" />
+  <circle cx="180" cy="390" r="2.8" fill="#ffd700" opacity="0.6" />
+</svg>

@@ -63,7 +63,16 @@ export default function MenuScreen({ student, menuItems, onHomeClick, onProceedT
             <span>★ {student?.points || 0} Points</span>
           </div>
 
-          <div className="tray-counter-pill">
+          <div 
+            className="tray-counter-pill"
+            onClick={() => {
+              const trayEl = document.querySelector('.tray-sidebar');
+              if (trayEl) {
+                trayEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            title="View my tray"
+          >
             Tray: {trayItems.reduce((a, c) => a + c.qty, 0)} items
           </div>
 

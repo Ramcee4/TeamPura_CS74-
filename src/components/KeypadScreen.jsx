@@ -18,6 +18,9 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
   return (
     <div className="keypad-split-screen">
       <div className="keypad-left-banner">
+        {/* Subtle Chinese Cloud Patterns (5–8% opacity) */}
+        <div className="banner-cloud-bg" aria-hidden="true" />
+
         <div className="banner-nav">
           <div className="logo-group">
             <span className="logo-text">MING</span>
@@ -26,12 +29,36 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
           <span className="student-club-tag">Student Club</span>
         </div>
 
-        <div className="banner-food-graphic">
-          <img
-            src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80"
-            alt="Student rewards food"
-            className="banner-img"
-          />
+        <div className="banner-food-wrapper">
+          <div className="banner-food-graphic">
+            <img
+              src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80"
+              alt="Student rewards food"
+              className="banner-img"
+            />
+          </div>
+
+          {/* Tiny gold sparkle accents around the food image area */}
+          <div className="banner-food-sparkles" aria-hidden="true">
+            <span className="banner-sparkle banner-sparkle-tr" />
+            <span className="banner-sparkle banner-sparkle-bl" />
+            <span className="banner-sparkle banner-sparkle-tl" />
+          </div>
+        </div>
+
+        {/* Thin, elegant gold ornamental divider */}
+        <div className="banner-ornamental-divider" aria-hidden="true">
+          <span className="divider-line divider-line-left" />
+          <span className="divider-motif">
+            <svg width="28" height="14" viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="3" cy="7" r="1.5" fill="#E8B962" />
+              <path d="M14 1 L19 7 L14 13 L9 7 Z" fill="#E8B962" />
+              <path d="M14 3.5 L17 7 L14 10.5 L11 7 Z" fill="#721419" />
+              <circle cx="14" cy="7" r="1.2" fill="#F5D78E" />
+              <circle cx="25" cy="7" r="1.5" fill="#E8B962" />
+            </svg>
+          </span>
+          <span className="divider-line divider-line-right" />
         </div>
 
         <div className="banner-footer-text">
@@ -42,10 +69,10 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
       </div>
 
       <div className="keypad-right-panel">
-        <button 
-          id="btn-keypad-back" 
+        <button
+          id="btn-keypad-back"
           type="button"
-          className="back-link" 
+          className="back-link"
           onClick={onBack}
         >
           ‹ Back
@@ -69,36 +96,36 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
 
           <div className="numeric-keypad">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
-              <button 
-                key={num} 
-                id={`btn-keypad-${num}`} 
+              <button
+                key={num}
+                id={`btn-keypad-${num}`}
                 type="button"
-                className="key-btn" 
+                className="key-btn"
                 onClick={() => handleNumClick(num.toString())}
               >
                 {num}
               </button>
             ))}
-            <button 
-              id="btn-keypad-clear" 
+            <button
+              id="btn-keypad-clear"
               type="button"
-              className="key-btn action-key" 
+              className="key-btn action-key"
               onClick={handleClear}
             >
               CLR
             </button>
-            <button 
-              id="btn-keypad-0" 
+            <button
+              id="btn-keypad-0"
               type="button"
-              className="key-btn" 
+              className="key-btn"
               onClick={() => handleNumClick('0')}
             >
               0
             </button>
-            <button 
-              id="btn-keypad-del" 
+            <button
+              id="btn-keypad-del"
               type="button"
-              className="key-btn action-key" 
+              className="key-btn action-key"
               onClick={handleDelete}
             >
               DEL
@@ -119,13 +146,13 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
           </button>
 
           <div className="kiosk-extra-actions">
-            <button 
-              id="btn-keypad-register" 
+            <button
+              id="btn-keypad-register"
               type="button"
-              className="register-cta-btn" 
+              className="register-cta-btn"
               onClick={onGoToRegister}
             >
-              ✨ New to MING 24? <strong>Register Here</strong>
+              New to MING 24? <strong>Register Here</strong>
             </button>
           </div>
         </div>

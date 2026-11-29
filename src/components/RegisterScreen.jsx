@@ -106,6 +106,9 @@ export default function RegisterScreen({ onBack, onRegisterSuccess }) {
   return (
     <div className="keypad-split-screen">
       <div className="keypad-left-banner">
+        {/* Subtle Chinese Cloud Patterns (5–8% opacity) */}
+        <div className="banner-cloud-bg" aria-hidden="true" />
+
         <div className="banner-nav">
           <div className="logo-group">
             <span className="logo-text">MING</span>
@@ -114,12 +117,36 @@ export default function RegisterScreen({ onBack, onRegisterSuccess }) {
           <span className="student-club-tag">Kiosk Registration</span>
         </div>
 
-        <div className="banner-food-graphic">
-          <img
-            src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=800&q=80"
-            alt="Dim sum banquet"
-            className="banner-img"
-          />
+        <div className="banner-food-wrapper">
+          <div className="banner-food-graphic">
+            <img
+              src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=800&q=80"
+              alt="Dim sum banquet"
+              className="banner-img"
+            />
+          </div>
+
+          {/* Tiny gold sparkle accents around the food image area */}
+          <div className="banner-food-sparkles" aria-hidden="true">
+            <span className="banner-sparkle banner-sparkle-tr" />
+            <span className="banner-sparkle banner-sparkle-bl" />
+            <span className="banner-sparkle banner-sparkle-tl" />
+          </div>
+        </div>
+
+        {/* Thin, elegant gold ornamental divider */}
+        <div className="banner-ornamental-divider" aria-hidden="true">
+          <span className="divider-line divider-line-left" />
+          <span className="divider-motif">
+            <svg width="28" height="14" viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="3" cy="7" r="1.5" fill="#E8B962" />
+              <path d="M14 1 L19 7 L14 13 L9 7 Z" fill="#E8B962" />
+              <path d="M14 3.5 L17 7 L14 10.5 L11 7 Z" fill="#721419" />
+              <circle cx="14" cy="7" r="1.2" fill="#F5D78E" />
+              <circle cx="25" cy="7" r="1.5" fill="#E8B962" />
+            </svg>
+          </span>
+          <span className="divider-line divider-line-right" />
         </div>
 
         <div className="banner-footer-text">

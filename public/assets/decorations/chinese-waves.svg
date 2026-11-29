@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="waveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.35" />
+      <stop offset="25%" stop-color="#f7a21b" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#fff2a3" stop-opacity="0.65" />
+      <stop offset="75%" stop-color="#f7a21b" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8a1820" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#4e0d11" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep backdrop wave fill -->
+  <path d="M 0 120 Q 90 70 180 120 T 360 120 T 540 120 T 720 120 T 900 120 T 1080 120 T 1260 120 T 1440 120 L 1440 220 L 0 220 Z" fill="url(#waveFill)" />
+
+  <!-- Traditional concentric wave crests (Tier 1) -->
+  <g stroke="url(#waveGold)" stroke-width="2" stroke-linecap="round" fill="none">
+    <!-- Repetitive crest arches across 1440px -->
+    <!-- Pattern 1 -->
+    <path d="M 0 135 C 45 90 135 90 180 135" />
+    <path d="M 15 142 C 55 105 125 105 165 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 30 150 C 65 120 115 120 150 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 180 135 C 225 90 315 90 360 135" />
+    <path d="M 195 142 C 235 105 305 105 345 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 210 150 C 245 120 295 120 330 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 360 135 C 405 90 495 90 540 135" />
+    <path d="M 375 142 C 415 105 485 105 525 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 390 150 C 425 120 475 120 510 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 540 135 C 585 90 675 90 720 135" />
+    <path d="M 555 142 C 595 105 665 105 705 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 570 150 C 605 120 655 120 690 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 720 135 C 765 90 855 90 900 135" />
+    <path d="M 735 142 C 775 105 845 105 885 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 750 150 C 785 120 835 120 870 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 900 135 C 945 90 1035 90 1080 135" />
+    <path d="M 915 142 C 955 105 1025 105 1065 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 930 150 C 965 120 1015 120 1050 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 1080 135 C 1125 90 1215 90 1260 135" />
+    <path d="M 1095 142 C 1135 105 1205 105 1245 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 1110 150 C 1145 120 1195 120 1230 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <path d="M 1260 135 C 1305 90 1395 90 1440 135" />
+    <path d="M 1275 142 C 1315 105 1385 105 1425 142" stroke-width="1.5" stroke-opacity="0.7" />
+    <path d="M 1290 150 C 1325 120 1375 120 1410 150" stroke-width="1.2" stroke-opacity="0.5" />
+
+    <!-- Wave foam scrolls at intersections -->
+    <path d="M 180 135 C 180 122 172 115 164 117 C 158 119 157 125 161 129 C 164 132 170 132 172 130" stroke-width="1.5" />
+    <path d="M 360 135 C 360 122 352 115 344 117 C 338 119 337 125 341 129 C 344 132 350 132 352 130" stroke-width="1.5" />
+    <path d="M 540 135 C 540 122 532 115 524 117 C 518 119 517 125 521 129 C 524 132 530 132 532 130" stroke-width="1.5" />
+    <path d="M 720 135 C 720 122 712 115 704 117 C 698 119 697 125 701 129 C 704 132 710 132 712 130" stroke-width="1.5" />
+    <path d="M 900 135 C 900 122 892 115 884 117 C 878 119 877 125 881 129 C 884 132 890 132 892 130" stroke-width="1.5" />
+    <path d="M 1080 135 C 1080 122 1072 115 1064 117 C 1058 119 1057 125 1061 129 C 1064 132 1070 132 1072 130" stroke-width="1.5" />
+    <path d="M 1260 135 C 1260 122 1252 115 1244 117 C 1238 119 1237 125 1241 129 C 1244 132 1250 132 1252 130" stroke-width="1.5" />
+  </g>
+</svg>
