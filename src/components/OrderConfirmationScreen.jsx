@@ -8,6 +8,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
     orderResult?.updatedStudent?.points ?? orderResult?.student?.points ?? 58
   );
   const [redeemModal, setRedeemModal] = useState(null);
+  const [showReceipt, setShowReceipt] = useState(false);
   const [isRedeeming, setIsRedeeming] = useState(false);
 
   const studentId = String(studentData?.id || '');
@@ -16,6 +17,16 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
   const formattedId = studentId.length === 7
     ? `${studentId.slice(0, 3)} • • ${studentId.slice(-3)}`
     : studentId || 'GUEST';
+
+  // Receipt Details
+  const orderNum = orderResult?.orderId || '1042';
+  const orderItems = orderResult?.items || [];
+  const diningOption = orderResult?.diningOption === 'take-out' ? 'TAKE OUT' : 'DINE IN';
+  const paymentMethod = orderResult?.paymentMethod?.toUpperCase() || 'CASH';
+  const timestamp = orderResult?.timestamp || new Date().toLocaleString();
+  const subtotal = orderResult?.subtotal ?? (orderResult?.total ? orderResult.total / 1.05 : 0);
+  const serviceFee = orderResult?.serviceFee ?? (orderResult?.total ? orderResult.total - subtotal : 0);
+  const grandTotal = orderResult?.total ?? 0;
 
   const treatsList = [
     {
@@ -89,9 +100,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
         try {
           const errData = await res.json();
           if (errData.error) errMsg = errData.error;
-        } catch {
-          // Response was not JSON
-        }
+        } catch {}
         setRedeemModal({
           success: false,
           title: 'Redemption Failed',
@@ -126,15 +135,26 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
 
   return (
     <div className="confirmation-page-container">
+      {/* Top Banner */}
       <section className="confirmation-banner">
         <header className="banner-top-header">
           <div className="logo-group">
             <span className="logo-text">MING</span>
             <span className="logo-badge">24</span>
           </div>
-          <button id="btn-end-session" type="button" className="end-session-btn" onClick={onEndSession}>
-            End session
-          </button>
+          <div className="confirmation-top-actions">
+            <button 
+              id="btn-view-receipt" 
+              type="button" 
+              className="view-receipt-btn" 
+              onClick={() => setShowReceipt(true)}
+            >
+              📄 View Receipt
+            </button>
+            <button id="btn-end-session" type="button" className="end-session-btn" onClick={onEndSession}>
+              End session
+            </button>
+          </div>
         </header>
 
         <div className="banner-hero-grid">
@@ -167,6 +187,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
         </div>
       </section>
 
+      {/* Rewards Progress Dashboard */}
       <section className="confirmation-dashboard">
         <div className="dashboard-grid">
           <div className="dash-card rewards-card">
@@ -209,6 +230,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
             </div>
           </div>
 
+          {/* Treat Redemptions */}
           <div className="dash-card treats-card">
             <div className="treats-header">
               <div>
@@ -248,13 +270,25 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
         </div>
       </section>
 
+      {/* Footer Navigation */}
       <footer className="confirmation-footer-bar">
         <p className="footer-status-text">Your order is confirmed and sent to the kitchen.</p>
-        <button id="btn-order-more" type="button" className="order-more-btn" onClick={onOrderMore}>
-          Order more →
-        </button>
+        <div className="confirmation-footer-btns">
+          <button 
+            id="btn-footer-receipt" 
+            type="button" 
+            className="secondary-receipt-btn" 
+            onClick={() => setShowReceipt(true)}
+          >
+            📄 View Receipt
+          </button>
+          <button id="btn-order-more" type="button" className="order-more-btn" onClick={onOrderMore}>
+            Order more →
+          </button>
+        </div>
       </footer>
 
+      {/* Treat Modal */}
       {redeemModal && (
         <div className="custom-modal-overlay">
           <div className="custom-modal-card">
@@ -271,6 +305,131 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
                 onClick={() => setRedeemModal(null)}
               >
                 Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 📄 Thermal Paper Receipt Modal */}
+      {showReceipt && (
+        <div className="custom-modal-overlay">
+          <div className="receipt-modal-container">
+            <div className="receipt-paper">
+              <div className="receipt-header">
+                <h2 className="receipt-brand-title">MING 24</h2>
+                <p className="receipt-brand-sub">CHINESE KITCHEN • OPEN 24/7</p>
+                <p className="receipt-branch">Kiosk #01 • Self-Service Terminal</p>
+                <div className="receipt-divider-dash"></div>
+                
+                <div className="receipt-order-tag">
+                  <span className="receipt-dining-type">{diningOption}</span>
+                  <span className="receipt-order-id">ORDER #{orderNum}</span>
+                </div>
+                
+                <div className="receipt-meta-grid">
+                  <span>DATE: {timestamp}</span>
+                  <span>MEMBER: {studentName.toUpperCase()}</span>
+                  <span>STUDENT ID: {formattedId}</span>
+                </div>
+              </div>
+
+              <div className="receipt-divider-dash"></div>
+
+              {/* Items Section */}
+              <div className="receipt-items-section">
+                <div className="receipt-table-header">
+                  <span>QTY / ITEM</span>
+                  <span>AMOUNT</span>
+                </div>
+                <div className="receipt-divider-dotted"></div>
+                {orderItems.length === 0 ? (
+                  <div className="receipt-item-row">
+                    <span>1x Order Items</span>
+                    <span>₱{Number(grandTotal).toFixed(2)}</span>
+                  </div>
+                ) : (
+                  orderItems.map(item => (
+                    <div key={item.id} className="receipt-item-row">
+                      <div className="receipt-item-info">
+                        <strong>{item.qty}x {item.name}</strong>
+                        {item.chinese_name && <small>{item.chinese_name}</small>}
+                      </div>
+                      <span className="receipt-item-price">
+                        ₱{(item.price * item.qty).toFixed(2)}
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="receipt-divider-dash"></div>
+
+              {/* Totals Section */}
+              <div className="receipt-totals-section">
+                <div className="receipt-totals-row">
+                  <span>Subtotal:</span>
+                  <span>₱{Number(subtotal).toFixed(2)}</span>
+                </div>
+                <div className="receipt-totals-row">
+                  <span>Service Fee (5%):</span>
+                  <span>₱{Number(serviceFee).toFixed(2)}</span>
+                </div>
+                <div className="receipt-totals-row grand-total-row">
+                  <strong>TOTAL PAID:</strong>
+                  <strong>₱{Number(grandTotal).toFixed(2)}</strong>
+                </div>
+                <div className="receipt-totals-row payment-method-row">
+                  <span>Payment Method:</span>
+                  <span className="method-badge-text">{paymentMethod}</span>
+                </div>
+              </div>
+
+              <div className="receipt-divider-dash"></div>
+
+              {/* Points Summary */}
+              <div className="receipt-points-section">
+                <div className="receipt-points-row">
+                  <span>★ Points Earned Today:</span>
+                  <strong>+{orderResult?.pointsEarned || 0} PTS</strong>
+                </div>
+                <div className="receipt-points-row">
+                  <span>★ Accumulated Balance:</span>
+                  <strong>{currentPoints} PTS</strong>
+                </div>
+              </div>
+
+              <div className="receipt-divider-dash"></div>
+
+              {/* Barcode & Notice */}
+              <div className="receipt-barcode-footer">
+                <div className="simulated-barcode">
+                  ||| | |||| | ||| |||| | || ||||| ||| | |||
+                </div>
+                <p className="receipt-claim-notice">
+                  Please wait for your order number to be called on the counter screen.
+                </p>
+                <p className="receipt-thank-you">THANK YOU FOR DINING WITH US!</p>
+              </div>
+            </div>
+
+            {/* Receipt Modal Actions */}
+            <div className="receipt-modal-actions">
+              <button 
+                id="btn-print-receipt" 
+                type="button" 
+                className="receipt-print-btn" 
+                onClick={() => window.print()}
+              >
+                🖨️ Print Receipt
+              </button>
+              <button 
+                id="btn-close-receipt" 
+                type="button" 
+                className="receipt-close-btn" 
+                onClick={() => setShowReceipt(false)}
+              >
+                Close
               </button>
             </div>
           </div>

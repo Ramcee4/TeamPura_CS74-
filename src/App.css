@@ -3399,3 +3399,380 @@ img {
     max-height: 94vh;
   }
 }
+
+
+/* ========================================================= */
+/* ================= 8. THERMAL RECEIPT STYLES ============= */
+/* ========================================================= */
+
+/* Receipt Buttons on Confirmation Screen */
+.confirmation-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.view-receipt-btn {
+  background: #ffffff;
+  color: #721419;
+  border: 1.5px solid #ffffff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.view-receipt-btn:hover {
+  background: #fdf5ea;
+  color: #721419;
+  transform: translateY(-1px);
+}
+
+.confirmation-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.secondary-receipt-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.secondary-receipt-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Modal Container */
+.receipt-modal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Realistic Thermal Paper Card */
+.receipt-paper {
+  background: #ffffff;
+  color: #1a1616;
+  width: 100%;
+  padding: 28px 24px;
+  border-radius: 12px;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #eae5db;
+  max-height: 78vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Receipt Brand Header */
+.receipt-header {
+  text-align: center;
+}
+
+.receipt-brand-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #721419;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.receipt-brand-sub {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: #555;
+  margin: 4px 0 0 0;
+}
+
+.receipt-branch {
+  font-size: 11px;
+  color: #888;
+  margin: 4px 0 12px 0;
+}
+
+.receipt-divider-dash {
+  border-top: 1.5px dashed #aaa;
+  margin: 12px 0;
+}
+
+.receipt-divider-dotted {
+  border-top: 1px dotted #ccc;
+  margin: 8px 0;
+}
+
+/* Order Tag & Dining Option */
+.receipt-order-tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.receipt-dining-type {
+  background: #111;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.receipt-order-id {
+  color: #721419;
+  font-size: 18px;
+  font-weight: 900;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Meta info (Date, Member, ID) */
+.receipt-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  text-align: left;
+  color: #444;
+  font-weight: 600;
+}
+
+/* Food Items Breakdown */
+.receipt-items-section {
+  margin: 10px 0;
+}
+
+.receipt-table-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.receipt-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 8px 0;
+  font-size: 12px;
+  gap: 12px;
+}
+
+.receipt-item-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1;
+}
+
+.receipt-item-info strong {
+  font-size: 12px;
+  color: #111;
+}
+
+.receipt-item-info small {
+  font-size: 11px;
+  color: #777;
+}
+
+.receipt-item-price {
+  font-weight: 800;
+  color: #111;
+  white-space: nowrap;
+}
+
+/* Totals Breakdown */
+.receipt-totals-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.receipt-totals-row {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+}
+
+.receipt-totals-row.grand-total-row {
+  font-size: 16px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+  color: #721419;
+  font-weight: 900;
+}
+
+.receipt-totals-row.grand-total-row strong {
+  font-size: 17px;
+}
+
+.receipt-totals-row.payment-method-row {
+  font-size: 12px;
+  color: #222;
+  font-weight: 700;
+}
+
+.method-badge-text {
+  background: #f0ebe2;
+  color: #721419;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+/* Points Summary */
+.receipt-points-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  background: #fdf6ec;
+  border: 1px solid #faecd8;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #8c5717;
+}
+
+.receipt-points-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+/* Barcode & Notice */
+.receipt-barcode-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.simulated-barcode {
+  letter-spacing: 4px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.receipt-claim-notice {
+  font-size: 11px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.receipt-thank-you {
+  font-size: 10px;
+  color: #888;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* Receipt Modal Buttons */
+.receipt-modal-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.receipt-print-btn {
+  flex: 1.5;
+  background: #721419;
+  color: #ffffff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 4px 15px rgba(114, 20, 25, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.receipt-print-btn:hover {
+  background: #8e181e;
+  transform: translateY(-1px);
+}
+
+.receipt-close-btn {
+  flex: 1;
+  background: #ffffff;
+  color: #333333;
+  border: 1px solid #dcd5cb;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.receipt-close-btn:hover {
+  background: #f5f2eb;
+}
+
+/* Clean Thermal Printing Styles */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .receipt-paper, .receipt-paper * {
+    visibility: visible !important;
+  }
+  .receipt-paper {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 80mm; /* Standard thermal receipt paper width */
+    max-width: 100%;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0 auto;
+  }
+  .receipt-modal-actions, .custom-modal-overlay {
+    background: none !important;
+    backdrop-filter: none !important;
+  }
+}

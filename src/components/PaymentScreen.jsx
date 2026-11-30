@@ -8,11 +8,20 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
   const subtotal = trayItems.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
   const serviceFee = subtotal * 0.05;
   const total = subtotal + serviceFee;
-  const rewardPoints = Math.floor(total / 100);
+  const rewardPoints = Math.max(1, Math.floor(total / 100));
   const randomOrderNum = Math.floor(1000 + Math.random() * 9000);
 
   const handlePay = async () => {
     setIsProcessing(true);
+    const now = new Date();
+    const formattedTimestamp = now.toLocaleDateString('en-PH', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
     try {
       const res = await fetch('http://localhost:5000/api/orders', {
         method: 'POST',
@@ -29,18 +38,30 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
       onPaymentSuccess({
         orderId: data.orderId || randomOrderNum,
         total: total,
+        subtotal: subtotal,
+        serviceFee: serviceFee,
+        items: trayItems,
+        diningOption: diningOption,
+        paymentMethod: paymentMethod,
         pointsEarned: data.pointsEarned || rewardPoints,
-        updatedStudent: data.student
+        updatedStudent: data.updatedStudent || data.student,
+        timestamp: formattedTimestamp
       });
     } catch {
       onPaymentSuccess({
         orderId: randomOrderNum,
         total: total,
+        subtotal: subtotal,
+        serviceFee: serviceFee,
+        items: trayItems,
+        diningOption: diningOption,
+        paymentMethod: paymentMethod,
         pointsEarned: rewardPoints,
         updatedStudent: {
           ...student,
           points: (student?.points || 50) + rewardPoints
-        }
+        },
+        timestamp: formattedTimestamp
       });
     }
   };
@@ -106,7 +127,6 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
               <span className="num-circle">2</span> Payment method
             </h3>
             <div className="payment-methods-stack">
-              {/* Option 1: Cash */}
               <button
                 id="btn-pay-method-cash"
                 type="button"
@@ -117,13 +137,12 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
                   <div className="method-icon-box crimson">💵</div>
                   <div>
                     <h4>Cash</h4>
-                    <p>Pay at cashier counter or kiosk cash slot</p>
+                    <p>Pay at cashier counter</p>
                   </div>
                 </div>
                 {paymentMethod === 'cash' && <span className="check-badge">✓</span>}
               </button>
 
-              {/* Option 2: GCash */}
               <button
                 id="btn-pay-method-gcash"
                 type="button"
@@ -134,7 +153,7 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
                   <div className="method-icon-box gcash-box">📱</div>
                   <div>
                     <h4>GCash</h4>
-                    <p>Scan QR code or pay with GCash Mobile</p>
+                    <p>Scan QR code with GCash Mobile</p>
                   </div>
                 </div>
                 {paymentMethod === 'gcash' && <span className="check-badge">✓</span>}
@@ -159,7 +178,7 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
                     <p className="summary-item-name">{item.name}</p>
                     <span className="summary-item-qty">{item.chinese_name} • Qty {item.qty}</span>
                   </div>
-                  <span className="summary-item-total">₱{item.price * item.qty}</span>
+                  <span className="summary-item-total">₱{(item.price * item.qty).toFixed(2)}</span>
                 </div>
               ))}
             </div>
@@ -170,7 +189,7 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
                 <span>₱{subtotal.toFixed(2)}</span>
               </div>
               <div className="pricing-row">
-                <span>Service fee</span>
+                <span>Service fee (5%)</span>
                 <span>₱{serviceFee.toFixed(2)}</span>
               </div>
               <div className="pricing-row total-row">
@@ -179,7 +198,6 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
               </div>
             </div>
 
-            {/* Points Reward Box */}
             <div className="reward-notice-pill">
               <span className="reward-icon">🎁</span>
               <div>
