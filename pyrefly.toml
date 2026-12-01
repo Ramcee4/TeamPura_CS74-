@@ -1,0 +1,3 @@
+project-includes = ["scripts"]
+project-excludes = ["test-resources-backup", "node_modules", "dist"]
+search-path = ["scripts/tests", "scripts/report", "scripts/tests/suites"]

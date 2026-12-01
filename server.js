@@ -1,3 +1,4 @@
+import path from 'path';
 import express from 'express';
 import cors from 'cors';
 import Database from 'better-sqlite3';
@@ -12,9 +13,15 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // Automatically redirect root (localhost:5000) straight to the Vite kiosk frontend!
 app.get('/', (req, res) => res.redirect('http://localhost:5173'));
 
-// Initialize SQLite database (restaurant.db)
-const db = new Database('restaurant.db');
+// Initialize SQLite database (defaults to restaurant.db; overridable via DB_PATH for isolated testing)
+const DB_PATH = path.resolve(process.env.DB_PATH || 'restaurant.db');
+const db = new Database(DB_PATH);
 db.pragma('journal_mode = WAL');
+
+// Health endpoint for verifying active database isolation before automated tests run
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', dbPath: DB_PATH });
+});
 
 // ==========================================
 // 1. CREATE EMPTY TABLES (ZERO SEED DATA)

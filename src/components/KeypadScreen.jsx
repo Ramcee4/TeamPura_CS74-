@@ -152,7 +152,7 @@ export default function KeypadScreen({ onBack, onStudentSubmit, onGoToRegister, 
               className="register-cta-btn"
               onClick={onGoToRegister}
             >
-              New to MING 24? <strong>Register Here</strong>
+              New to MING 24?   <strong> Register Here</strong>
             </button>
           </div>
         </div>

@@ -112,7 +112,10 @@ export default function MenuScreen({
     setTray(prev => {
       const updated = { ...prev };
       if (updated[itemId]?.qty > 1) {
-        updated[itemId].qty -= 1;
+        updated[itemId] = {
+          ...updated[itemId],
+          qty: updated[itemId].qty - 1
+        };
       } else {
         delete updated[itemId];
       }
