@@ -5,8 +5,10 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
     orderResult?.updatedStudent || orderResult?.student || null
   );
   const [currentPoints, setCurrentPoints] = useState(
-    orderResult?.updatedStudent?.points ?? orderResult?.student?.points ?? 58
+    orderResult?.updatedStudent?.points ?? orderResult?.student?.points ?? 50
   );
+  const currentBalance = Number(studentData?.balance ?? 0);
+
   const [redeemModal, setRedeemModal] = useState(null);
   const [showReceipt, setShowReceipt] = useState(false);
   const [isRedeeming, setIsRedeeming] = useState(false);
@@ -22,7 +24,10 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
   const orderNum = orderResult?.orderId || '1042';
   const orderItems = orderResult?.items || [];
   const diningOption = orderResult?.diningOption === 'take-out' ? 'TAKE OUT' : 'DINE IN';
-  const paymentMethod = orderResult?.paymentMethod?.toUpperCase() || 'CASH';
+  const paymentMethod =
+    orderResult?.paymentMethod === 'balance'
+      ? 'STUDENT BALANCE'
+      : orderResult?.paymentMethod?.toUpperCase() || 'CASH';
   const timestamp = orderResult?.timestamp || new Date().toLocaleString();
   const subtotal = orderResult?.subtotal ?? (orderResult?.total ? orderResult.total / 1.05 : 0);
   const serviceFee = orderResult?.serviceFee ?? (orderResult?.total ? orderResult.total - subtotal : 0);
@@ -143,14 +148,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
             <span className="logo-badge">24</span>
           </div>
           <div className="confirmation-top-actions">
-            <button 
-              id="btn-view-receipt" 
-              type="button" 
-              className="view-receipt-btn" 
-              onClick={() => setShowReceipt(true)}
-            >
-              📄 View Receipt
-            </button>
+           
             <button id="btn-end-session" type="button" className="end-session-btn" onClick={onEndSession}>
               End session
             </button>
@@ -173,11 +171,11 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
 
           <div className="digital-student-card">
             <div className="card-top">
-              <span className="card-label">ACCUMULATED REWARD POINTS</span>
-              <span className="card-chip-icon">★</span>
+              <span className="card-label">AVAILABLE STUDENT BALANCE</span>
+              <span className="card-chip-icon">★ {currentPoints} PTS</span>
             </div>
             <div className="card-balance">
-              {currentPoints} <span className="card-pts-label">PTS</span>
+              ₱{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="card-bottom">
               <span>{studentName.toUpperCase()}</span>
@@ -203,8 +201,8 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
             </p>
 
             <div className="progress-bar-wrap">
-              <div 
-                className="progress-bar-fill" 
+              <div
+                className="progress-bar-fill"
                 style={{ width: `${Math.min(100, (currentPoints / 500) * 100)}%` }}
               ></div>
             </div>
@@ -274,10 +272,10 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
       <footer className="confirmation-footer-bar">
         <p className="footer-status-text">Your order is confirmed and sent to the kitchen.</p>
         <div className="confirmation-footer-btns">
-          <button 
-            id="btn-footer-receipt" 
-            type="button" 
-            className="secondary-receipt-btn" 
+          <button
+            id="btn-footer-receipt"
+            type="button"
+            className="secondary-receipt-btn"
             onClick={() => setShowReceipt(true)}
           >
             📄 View Receipt
@@ -311,7 +309,7 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
         </div>
       )}
 
-      {/* 📄 Thermal Paper Receipt Modal */}
+      {/* Thermal Paper Receipt Modal */}
       {showReceipt && (
         <div className="custom-modal-overlay">
           <div className="receipt-modal-container">
@@ -321,12 +319,12 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
                 <p className="receipt-brand-sub">CHINESE KITCHEN • OPEN 24/7</p>
                 <p className="receipt-branch">Kiosk #01 • Self-Service Terminal</p>
                 <div className="receipt-divider-dash"></div>
-                
+
                 <div className="receipt-order-tag">
                   <span className="receipt-dining-type">{diningOption}</span>
                   <span className="receipt-order-id">ORDER #{orderNum}</span>
                 </div>
-                
+
                 <div className="receipt-meta-grid">
                   <span>DATE: {timestamp}</span>
                   <span>MEMBER: {studentName.toUpperCase()}</span>
@@ -387,14 +385,18 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
 
               <div className="receipt-divider-dash"></div>
 
-              {/* Points Summary */}
+              {/* Balance & Points Summary */}
               <div className="receipt-points-section">
+                <div className="receipt-points-row">
+                  <span>💳 Remaining Balance:</span>
+                  <strong>₱{currentBalance.toFixed(2)}</strong>
+                </div>
                 <div className="receipt-points-row">
                   <span>★ Points Earned Today:</span>
                   <strong>+{orderResult?.pointsEarned || 0} PTS</strong>
                 </div>
                 <div className="receipt-points-row">
-                  <span>★ Accumulated Balance:</span>
+                  <span>★ Accumulated Points:</span>
                   <strong>{currentPoints} PTS</strong>
                 </div>
               </div>
@@ -415,18 +417,11 @@ export default function OrderConfirmationScreen({ orderResult, onEndSession, onO
 
             {/* Receipt Modal Actions */}
             <div className="receipt-modal-actions">
-              <button 
-                id="btn-print-receipt" 
-                type="button" 
-                className="receipt-print-btn" 
-                onClick={() => window.print()}
-              >
-                🖨️ Print Receipt
-              </button>
-              <button 
-                id="btn-close-receipt" 
-                type="button" 
-                className="receipt-close-btn" 
+             
+              <button
+                id="btn-close-receipt"
+                type="button"
+                className="receipt-close-btn"
                 onClick={() => setShowReceipt(false)}
               >
                 Close

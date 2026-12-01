@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 
 export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaymentSuccess }) {
   const [diningOption, setDiningOption] = useState('dine-in'); // 'dine-in' | 'take-out'
-  const [paymentMethod, setPaymentMethod] = useState('cash'); // 'cash' | 'gcash'
+  const [paymentMethod, setPaymentMethod] = useState('cash'); // 'balance' | 'cash' | 'gcash'
   const [isProcessing, setIsProcessing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const subtotal = trayItems.reduce((acc, curr) => acc + curr.price * curr.qty, 0);
   const serviceFee = subtotal * 0.05;
@@ -11,7 +12,19 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
   const rewardPoints = Math.max(1, Math.floor(total / 100));
   const randomOrderNum = Math.floor(1000 + Math.random() * 9000);
 
+  const studentBalance = Number(student?.balance || 0);
+  const hasEnoughBalance = studentBalance >= total;
+
   const handlePay = async () => {
+    setErrorMsg('');
+
+    if (paymentMethod === 'balance' && !hasEnoughBalance) {
+      setErrorMsg(
+        `Insufficient student balance (₱${studentBalance.toFixed(2)}). Please top up in the menu or pay with Cash / GCash.`
+      );
+      return;
+    }
+
     setIsProcessing(true);
     const now = new Date();
     const formattedTimestamp = now.toLocaleDateString('en-PH', {
@@ -35,6 +48,13 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
         })
       });
       const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Payment failed. Please try again.');
+        setIsProcessing(false);
+        return;
+      }
+
       onPaymentSuccess({
         orderId: data.orderId || randomOrderNum,
         total: total,
@@ -48,21 +68,8 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
         timestamp: formattedTimestamp
       });
     } catch {
-      onPaymentSuccess({
-        orderId: randomOrderNum,
-        total: total,
-        subtotal: subtotal,
-        serviceFee: serviceFee,
-        items: trayItems,
-        diningOption: diningOption,
-        paymentMethod: paymentMethod,
-        pointsEarned: rewardPoints,
-        updatedStudent: {
-          ...student,
-          points: (student?.points || 50) + rewardPoints
-        },
-        timestamp: formattedTimestamp
-      });
+      setErrorMsg('Unable to connect to database server.');
+      setIsProcessing(false);
     }
   };
 
@@ -84,6 +91,8 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
           <span className="step-tag">01 / IDENTIFY</span>
           <h1 className="payment-heading">Almost ready!</h1>
           <p className="payment-subheading">Review your order and choose how you'd like to pay.</p>
+
+          {errorMsg && <div className="kiosk-error-alert">{errorMsg}</div>}
 
           {/* 1. Dining Option */}
           <section className="selection-section">
@@ -121,17 +130,44 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
             </div>
           </section>
 
-          {/* 2. Payment Method: CASH & GCASH */}
+          {/* 2. Payment Method: STUDENT BALANCE, CASH & GCASH */}
           <section className="selection-section">
             <h3 className="section-title">
               <span className="num-circle">2</span> Payment method
             </h3>
             <div className="payment-methods-stack">
               <button
+                id="btn-pay-method-balance"
+                type="button"
+                className={`method-card ${paymentMethod === 'balance' ? 'selected' : ''}`}
+                onClick={() => {
+                  setPaymentMethod('balance');
+                  setErrorMsg('');
+                }}
+              >
+                <div className="method-left">
+                  <div className="method-icon-box dark">💳</div>
+                  <div>
+                    <h4>Student Balance</h4>
+                    <p>
+                      Available: <strong>₱{studentBalance.toFixed(2)}</strong>
+                      {!hasEnoughBalance && (
+                        <span className="insufficient-tag"> (Insufficient — Top Up in Menu)</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+                {paymentMethod === 'balance' && <span className="check-badge">✓</span>}
+              </button>
+
+              <button
                 id="btn-pay-method-cash"
                 type="button"
                 className={`method-card ${paymentMethod === 'cash' ? 'selected' : ''}`}
-                onClick={() => setPaymentMethod('cash')}
+                onClick={() => {
+                  setPaymentMethod('cash');
+                  setErrorMsg('');
+                }}
               >
                 <div className="method-left">
                   <div className="method-icon-box crimson">💵</div>
@@ -143,21 +179,7 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
                 {paymentMethod === 'cash' && <span className="check-badge">✓</span>}
               </button>
 
-              <button
-                id="btn-pay-method-gcash"
-                type="button"
-                className={`method-card ${paymentMethod === 'gcash' ? 'selected' : ''}`}
-                onClick={() => setPaymentMethod('gcash')}
-              >
-                <div className="method-left">
-                  <div className="method-icon-box gcash-box">📱</div>
-                  <div>
-                    <h4>GCash</h4>
-                    <p>Scan QR code with GCash Mobile</p>
-                  </div>
-                </div>
-                {paymentMethod === 'gcash' && <span className="check-badge">✓</span>}
-              </button>
+              
             </div>
           </section>
         </div>
@@ -211,7 +233,7 @@ export default function PaymentScreen({ student, trayItems, onBackToMenu, onPaym
               type="button"
               className="pay-now-btn"
               onClick={handlePay}
-              disabled={isProcessing}
+              disabled={isProcessing || (paymentMethod === 'balance' && !hasEnoughBalance)}
             >
               {isProcessing ? 'Processing Order...' : `Pay ₱${total.toFixed(2)} →`}
             </button>

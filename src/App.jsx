@@ -32,6 +32,21 @@ export default function App() {
     fetchMenu();
   }, []);
 
+  // Refresh student balance & points from SQLite
+  const refreshCurrentStudent = async (studentId) => {
+    const idToFetch = studentId || currentStudent?.id;
+    if (!idToFetch || idToFetch === 'GUEST') return;
+    try {
+      const res = await fetch(`http://localhost:5000/api/students/${idToFetch}`);
+      if (res.ok) {
+        const data = await res.json();
+        setCurrentStudent(data);
+      }
+    } catch {
+      // Ignore silent refresh error
+    }
+  };
+
   // Check if Student ID is exactly 7 digits and exists in SQLite database
   const handleStudentSubmit = async (studentId) => {
     // 1. Strictly enforce 7 digits
@@ -67,6 +82,7 @@ export default function App() {
 
   const handleProceedToPayment = (items) => {
     setTrayItems(items);
+    refreshCurrentStudent();
     setCurrentScreen('payment');
   };
 
@@ -110,7 +126,7 @@ export default function App() {
         />
       )}
 
-      {/* 2. Admin Staff Portal */}
+      {/* 2. Admin Staff Portal (Menu + Top-Up Approvals) */}
       {currentScreen === 'admin' && (
         <AdminScreen
           menuItems={menuItems}
@@ -136,7 +152,7 @@ export default function App() {
         />
       )}
 
-      {/* 4. Student Registration Screen */}
+      {/* 4. Student Registration Screen (Starts at ₱0.00 Balance) */}
       {currentScreen === 'register' && (
         <RegisterScreen
           onBack={() => setCurrentScreen('keypad')}
@@ -144,13 +160,14 @@ export default function App() {
         />
       )}
 
-      {/* 5. Food Menu Screen (with Log Out Confirmation Modal and Tray) */}
+      {/* 5. Food Menu Screen (Balance, Top Up Button, Points, Tray, Log Out) */}
       {currentScreen === 'menu' && (
         <MenuScreen
           student={currentStudent}
           menuItems={menuItems}
           onHomeClick={() => setCurrentScreen('home')}
           onProceedToPayment={handleProceedToPayment}
+          onStudentUpdate={(updated) => setCurrentStudent(updated)}
           onLogout={() => {
             setCurrentStudent(null);
             setTrayItems([]);
@@ -159,17 +176,20 @@ export default function App() {
         />
       )}
 
-      {/* 6. Checkout & Payment (Cash or GCash) */}
+      {/* 6. Checkout & Payment (Student Balance, Cash, or GCash) */}
       {currentScreen === 'payment' && (
         <PaymentScreen
           student={currentStudent}
           trayItems={trayItems}
-          onBackToMenu={() => setCurrentScreen('menu')}
+          onBackToMenu={() => {
+            refreshCurrentStudent();
+            setCurrentScreen('menu');
+          }}
           onPaymentSuccess={handlePaymentSuccess}
         />
       )}
 
-      {/* 7. Order Confirmation & Digital Points Card (Interactive Treat Redemption) */}
+      {/* 7. Order Confirmation, Balance Card, Receipt & Treat Redemption */}
       {currentScreen === 'confirmation' && (
         <OrderConfirmationScreen
           orderResult={orderResult}
@@ -181,6 +201,7 @@ export default function App() {
           }}
           onOrderMore={() => {
             setTrayItems([]);
+            refreshCurrentStudent();
             setCurrentScreen('menu');
           }}
         />
